@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volt Store — Periféricos para o seu dia a dia</title>
+  <meta name="description" content="Loja virtual simplificada com catálogo de periféricos e simuladores de compra, parcelamento e planejamento.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4a50'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%23f0a202'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <a class="pular-menu" href="#conteudo">Ir para o conteúdo</a>
+
+  <!-- Cabeçalho com identidade do projeto e menu de navegação -->
+  <header id="inicio" class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <div class="marca">
+        <h1>Volt Store</h1>
+        <p id="saudacao" class="saudacao">Periférico bom pra quem passa o dia no computador.</p>
+      </div>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#pagamento">Pagamento</a></li>
+          <li><a href="#simuladores">Compras</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="aviso-topo">FRETE GRÁTIS ACIMA DE R$ 200 · PIX COM 5% OFF · ATÉ 12X SEM JUROS</div>
+
+  <!-- Faixa de personalização: nome, tema, seção oculta e limpeza geral -->
+  <section class="faixa" aria-label="Personalização da página">
+    <div class="container faixa-conteudo">
+      <div class="faixa-nome">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" maxlength="60" placeholder="Digite seu nome" autocomplete="given-name">
+        <button type="button" id="btn-saudar">Cumprimentar</button>
+        <button type="button" id="btn-limpar-nome" class="btn-secundario">Limpar nome</button>
+      </div>
+      <div class="faixa-acoes">
+        <button type="button" id="btn-tema" class="btn-secundario" aria-pressed="false">Tema escuro</button>
+        <button type="button" id="btn-info" class="btn-secundario" aria-expanded="true" aria-controls="politicas">Ocultar informações</button>
+        <button type="button" id="btn-limpar-tudo" class="btn-perigo">Limpar todos os simuladores</button>
+      </div>
+      <p id="msg-global" class="mensagem" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div class="container layout">
+    <main id="conteudo">
+
+      <!-- Catálogo: quatro cartões de produto -->
+      <section id="produtos" class="bloco">
+        <h2>Nossos produtos</h2>
+        <div class="cartoes">
+          <article class="cartao">
+            <img src="imagens/headphone.svg" alt="Ilustração de um headphone preto com almofadas verde-petróleo" width="400" height="300">
+            <div class="cartao-corpo">
+              <h3>Headphone</h3>
+              <p>Modelo VS-200 com almofadas macias, isolamento passivo de ruído e até 30 horas de bateria.</p>
+              <p class="preco">R$ 150,00</p>
+              <button type="button" class="btn-simular" data-produto="fone">Simular compra</button>
+            </div>
+          </article>
+          <article class="cartao">
+            <img src="imagens/mouse.svg" alt="Ilustração de um mouse sem fio preto com roda amarela" width="400" height="300">
+            <div class="cartao-corpo">
+              <h3>Mouse</h3>
+              <p>Mouse sem fio Pulse com sensor óptico de 1600 DPI, seis botões e conexão de 2,4 GHz.</p>
+              <p class="preco">R$ 80,00</p>
+              <button type="button" class="btn-simular" data-produto="mouse">Simular compra</button>
+            </div>
+          </article>
+          <article class="cartao">
+            <img src="imagens/teclado.svg" alt="Ilustração de um teclado compacto com teclas claras" width="400" height="300">
+            <div class="cartao-corpo">
+              <h3>Teclado</h3>
+              <p>Teclado compacto K65, layout ABNT2, teclas silenciosas e conexão Bluetooth.</p>
+              <p class="preco">R$ 120,00</p>
+              <button type="button" class="btn-simular" data-produto="teclado">Simular compra</button>
+            </div>
+          </article>
+          <article class="cartao">
+            <img src="imagens/webcam.svg" alt="Ilustração de uma webcam com lente azul sobre um suporte" width="400" height="300">
+            <div class="cartao-corpo">
+              <h3>Webcam</h3>
+              <p>Webcam Clara em Full HD 1080p, microfone embutido e correção automática de luz.</p>
+              <p class="preco">R$ 200,00</p>
+              <button type="button" class="btn-simular" data-produto="webcam">Simular compra</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tabela de formas de pagamento -->
+      <section id="pagamento" class="bloco">
+        <h2>Formas de pagamento</h2>
+        <div class="tabela-rolagem">
+          <table>
+            <caption>Condições aplicadas ao total da compra</caption>
+            <thead>
+              <tr>
+                <th scope="col">Forma</th>
+                <th scope="col">Condição</th>
+                <th scope="col">Efeito no total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Pix</th>
+                <td>Pagamento à vista</td>
+                <td>5% de desconto</td>
+              </tr>
+              <tr>
+                <th scope="row">Cartão de débito</th>
+                <td>Pagamento à vista</td>
+                <td>Sem alteração</td>
+              </tr>
+              <tr>
+                <th scope="row">Cartão de crédito</th>
+                <td>À vista ou parcelado em até 12x sem juros</td>
+                <td>3% de acréscimo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Seção que pode ser mostrada ou ocultada pelo botão da faixa superior -->
+      <section id="politicas" class="bloco">
+        <h2>Entrega e descontos</h2>
+        <ul class="lista-regras">
+          <li><strong>Frete:</strong> R$ 18,00 na entrega padrão e R$ 35,00 na entrega expressa.</li>
+          <li><strong>Frete grátis:</strong> compras a partir de R$ 200,00 ou com o cupom <strong>FRETE</strong>. O benefício não vale para entrega expressa.</li>
+          <li><strong>Desconto por quantidade:</strong> 5% a partir de 3 unidades e 10% a partir de 5 unidades do mesmo produto.</li>
+          <li><strong>Dados fictícios:</strong> nomes, preços e regras foram criados para fins didáticos.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Área lateral com os simuladores -->
+    <aside id="simuladores" aria-label="Simuladores">
+
+      <section class="simulador" id="sim-compra">
+        <h2>Simulador de compra</h2>
+        <div class="campo">
+          <label for="sc-produto">Produto</label>
+          <select id="sc-produto">
+            <option value="fone">Headphone — R$ 150,00</option>
+            <option value="mouse">Mouse — R$ 80,00</option>
+            <option value="teclado">Teclado — R$ 120,00</option>
+            <option value="webcam">Webcam — R$ 200,00</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="sc-quantidade">Quantidade (1 a 100)</label>
+          <input type="text" id="sc-quantidade" inputmode="numeric" placeholder="Ex.: 2">
+        </div>
+        <div class="campo">
+          <label for="sc-entrega">Tipo de entrega</label>
+          <select id="sc-entrega">
+            <option value="padrao">Padrão — R$ 18,00</option>
+            <option value="expressa">Expressa — R$ 35,00</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="sc-cupom">Cupom de frete (opcional)</label>
+          <input type="text" id="sc-cupom" placeholder="Ex.: FRETE" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="sc-pagamento">Forma de pagamento</label>
+          <select id="sc-pagamento">
+            <option value="pix">Pix</option>
+            <option value="debito">Cartão de débito</option>
+            <option value="credito">Cartão de crédito</option>
+          </select>
+        </div>
+        <div class="botoes">
+          <button type="button" id="sc-calcular">Calcular compra</button>
+          <button type="button" id="sc-limpar" class="btn-secundario">Limpar</button>
+        </div>
+
+        <p id="sc-mensagem" class="mensagem" role="status" aria-live="polite"></p>
+        <p id="sc-aviso" class="mensagem" role="status"></p>
+        <dl class="detalhes">
+          <div class="linha"><dt>Preço unitário</dt><dd id="sc-preco">—</dd></div>
+          <div class="linha"><dt>Subtotal</dt><dd id="sc-subtotal">—</dd></div>
+          <div class="linha"><dt>Desconto por quantidade</dt><dd id="sc-desconto">—</dd></div>
+          <div class="linha"><dt>Frete</dt><dd id="sc-frete">—</dd></div>
+          <div class="linha"><dt>Forma de pagamento</dt><dd id="sc-ajuste">—</dd></div>
+          <div class="linha linha-total"><dt>Total da compra</dt><dd id="sc-total">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="simulador" id="sim-parcelas">
+        <h2>Parcelamento</h2>
+        <div class="campo">
+          <label for="pc-valor">Valor a parcelar (R$)</label>
+          <input type="text" id="pc-valor" inputmode="decimal" placeholder="Ex.: 300,00">
+        </div>
+        <div class="botoes">
+          <button type="button" id="pc-gerar">Ver parcelas</button>
+          <button type="button" id="pc-usar-total" class="btn-secundario">Usar total da compra</button>
+          <button type="button" id="pc-limpar" class="btn-secundario">Limpar</button>
+        </div>
+        <p id="pc-mensagem" class="mensagem" role="status" aria-live="polite"></p>
+        <div id="pc-tabela" class="tabela-rolagem" hidden>
+          <table>
+            <caption>Opções sem juros, valores arredondados em centavos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Parcelas</th>
+                <th scope="col">Valor de cada</th>
+              </tr>
+            </thead>
+            <tbody id="pc-corpo"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="simulador" id="sim-planejamento">
+        <h2>Planejamento de compra</h2>
+        <div class="campo">
+          <label for="pl-valor">Valor do produto (R$)</label>
+          <input type="text" id="pl-valor" inputmode="decimal" placeholder="Ex.: 500,00">
+        </div>
+        <div class="campo">
+          <label for="pl-economia">Economia mensal (R$)</label>
+          <input type="text" id="pl-economia" inputmode="decimal" placeholder="Ex.: 150,00">
+        </div>
+        <div class="botoes">
+          <button type="button" id="pl-calcular">Planejar</button>
+          <button type="button" id="pl-limpar" class="btn-secundario">Limpar</button>
+        </div>
+        <p id="pl-mensagem" class="mensagem" role="status" aria-live="polite"></p>
+        <p id="pl-resumo" class="resumo"></p>
+        <div id="pl-tabela" class="tabela-rolagem" hidden>
+          <table>
+            <caption>Evolução do valor guardado</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mês</th>
+                <th scope="col">Valor acumulado</th>
+              </tr>
+            </thead>
+            <tbody id="pl-corpo"></tbody>
+          </table>
+        </div>
+        <p id="pl-nota" class="resumo"></p>
+      </section>
+    </aside>
+  </div>
+
+  <footer id="contato" class="rodape">
+    <div class="container">
+      <p><strong>Volt Store</strong> — Trabalho final de Programação para a Web Front-End (PWF), IFPI. Projeto 1: Loja virtual simplificada.</p>
+      <p>Feito por <strong>Luiz Fernando</strong>. Contato fictício: contato@voltstore.exemplo</p>
+      <p><a class="link-topo" href="#inicio">Voltar ao topo</a></p>
+    </div>
+  </footer>
+</body>
+</html>
